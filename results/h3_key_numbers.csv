@@ -1,0 +1,27 @@
+key,value
+k_pcs_used,4
+n_clusters,4
+n_clusters_largest_height_gap,4
+best_silhouette,0.4082774191625555
+silhouette_3,0.3643143813812292
+silhouette_4,0.4082774191625555
+silhouette_5,0.3572689411817557
+silhouette_6,0.25581674253083436
+cluster_sizes,8/7/4/30
+check_cluster_sizes,2/44/2/1
+adjusted_rand_index,0.21296296296296297
+beta_test_used,per-beta ANOVA and Kruskal-Wallis
+cluster_1_members,"Food, Soda, Beer, Smoke, Hshld, MedEq, Drugs, Util"
+cluster_2_members,"Steel, FabPr, Mach, Gold, Mines, Coal, Oil"
+cluster_3_members,"Hardw, Softw, Chips, LabEq"
+cluster_4_members,"Agric, Toys, Fun, Books, Clths, Hlth, Chems, Rubbr, Txtls, BldMt, Cnstr, ElcEq, Autos, Aero, Ships, Guns, Telcm, PerSv, BusSv, Paper, Boxes, Trans, Whlsl, Rtail, Meals, Banks, Insur, RlEst, Fin, Other"
+anova_p_Mkt-RF,1.6871004465793595e-05
+kruskal_p_Mkt-RF,0.0008036679289484797
+anova_p_SMB,0.0040567684663497285
+kruskal_p_SMB,0.0032476440949043743
+anova_p_HML,1.0552092717399149e-05
+kruskal_p_HML,0.000234693219733273
+anova_p_RMW,1.3082842067456446e-05
+kruskal_p_RMW,0.00034677170881982516
+anova_p_CMA,9.294219618806161e-05
+kruskal_p_CMA,0.0003013240754502623
