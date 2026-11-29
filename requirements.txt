@@ -1,0 +1,14 @@
+factor_analyzer==0.5.1
+matplotlib==3.11.2
+numpy==2.5.4
+pandas==3.1.1
+pingouin==0.7.0
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+seaborn==0.13.2
+statsmodels==0.15.0
+
+# Only needed to run the notebooks
+ipykernel==7.4.0
+nbconvert==7.17.2
