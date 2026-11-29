@@ -171,7 +171,8 @@ def save_figure(fig, name):
     """Save a figure to figures/<name>.png, then show it (notebook) or close it."""
     FIGURES_DIR.mkdir(exist_ok=True)
     path = FIGURES_DIR / f"{name}.png"
-    fig.tight_layout()
+    if not fig.get_constrained_layout():
+        fig.tight_layout()
     fig.savefig(path, bbox_inches="tight")
     if SHOW_FIGURES:
         plt.show()
