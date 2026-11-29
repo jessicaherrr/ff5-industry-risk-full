@@ -1,0 +1,116 @@
+PRELIMINARY RESULTS - feasibility check only, not final analysis
+
+=== 1. Data overview ===
+Sample period       1969-07 to 2026-09
+Months (T)                         687
+Industries (N)                      49
+Recession months                    85
+Expansion months                   602
+
+=== 2a. Factor summary statistics (monthly, % per month; kurtosis is excess) ===
+        mean_%   sd_%   skew  excess_kurt
+Mkt-RF   0.610  4.571 -0.498        1.646
+SMB      0.103  3.027  0.395        3.380
+HML      0.281  3.069  0.101        1.955
+RMW      0.274  2.348 -0.262       10.204
+CMA      0.270  2.077  0.283        1.303
+
+=== 2b. Industry summary statistics across 49 industries (min / median / max) ===
+        mean_%    sd_%   skew  excess_kurt
+min      0.185   4.143 -0.545        0.834
+median   0.663   6.478 -0.145        1.930
+max      1.058  11.248  0.691       10.186
+
+===     Industry with min / max of each statistic ===
+               min    max
+mean_%       Other  Smoke
+sd_%          Util   Coal
+skew         Meals  Autos
+excess_kurt   Util  RlEst
+
+=== 3a. Market factor: autocorrelations, lags 1-12 ===
+    returns  squared returns
+1     0.038            0.138
+2    -0.049            0.064
+3     0.024            0.111
+4     0.013            0.076
+5     0.042            0.046
+6    -0.053            0.053
+7     0.023           -0.019
+8     0.011            0.016
+9    -0.051            0.086
+10    0.031            0.029
+11    0.001            0.015
+12    0.025            0.002
+
+=== 3b. Market factor: Ljung-Box test at lag 12 ===
+                       Q  p-value
+returns           9.7689   0.6362
+squared returns  38.2452   0.0001
+
+=== 3c. Industries (49): time dependence ===
+Median lag-1 autocorrelation, returns                        0.048
+Range of lag-1 autocorrelation, returns            -0.045 to 0.138
+Median lag-1 autocorrelation, squared returns                0.123
+Industries with Ljung-Box(12) p < 0.05, returns           10 of 49
+Industries with Ljung-Box(12) p < 0.05, squared           45 of 49
+
+=== 3d. Rough effective sample size, market factor ===
+sum of lag 1-12 autocorrelations = 0.055; n_eff = 687 / (1 + 2 * 0.055) = 619
+
+=== 4. H1: PCA of 49 industry excess returns (covariance matrix) ===
+     variance share %  cumulative %
+PC1             55.03         55.03
+PC2              6.40         61.43
+PC3              4.02         65.45
+PC4              3.84         69.29
+PC5              2.95         72.24
+
+=== 5. H2: five-factor regressions of each industry ===
+R-squared min                                          0.078 (Gold)
+R-squared median                                              0.630
+R-squared max                                         0.872 (BusSv)
+Relative Frobenius error ||S - (BFB'+D)|| / ||S||             0.093
+Correlation of off-diagonal elements (1,176 pairs)            0.955
+Mean |alpha| (% per month)                                    0.239
+GRS statistic, F(49, 633)                                     2.294
+GRS p-value                                               3.099e-06
+
+=== 6. H3: canonical correlations, PC1-PC5 scores vs 5 factors ===
+CC1    0.980
+CC2    0.687
+CC3    0.412
+CC4    0.134
+CC5    0.059
+
+=== 7a. H4: factor SD (% per month) by regime ===
+        recession  expansion
+Mkt-RF      6.815      4.137
+SMB         3.757      2.912
+HML         3.970      2.923
+RMW         2.238      2.364
+CMA         2.515      2.002
+
+=== 7b. Factor correlations, recession months ===
+        Mkt-RF   SMB   HML   RMW   CMA
+Mkt-RF    1.00  0.39 -0.09 -0.11 -0.56
+SMB       0.39  1.00  0.17 -0.08 -0.28
+HML      -0.09  0.17  1.00 -0.19  0.57
+RMW      -0.11 -0.08 -0.19  1.00 -0.14
+CMA      -0.56 -0.28  0.57 -0.14  1.00
+
+=== 7c. Factor correlations, expansion months ===
+        Mkt-RF   SMB   HML   RMW   CMA
+Mkt-RF    1.00  0.22 -0.26 -0.23 -0.30
+SMB       0.22  1.00 -0.02 -0.39 -0.00
+HML      -0.26 -0.02  1.00  0.19  0.72
+RMW      -0.23 -0.39  0.19  1.00  0.11
+CMA      -0.30 -0.00  0.72  0.11  1.00
+
+=== 7d. Box's M test (equal factor covariance matrices) ===
+           Chi2    df          pval  equal_cov
+box  149.509596  15.0  3.018865e-24      False
+
+=== 7e. Recession sample size check ===
+85 recession months for 5 variables = 17.0 months per variable; a 5x5 covariance has 15 parameters.
+The recession months come from 8 separate NBER recessions.

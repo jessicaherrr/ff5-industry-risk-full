@@ -210,7 +210,9 @@ def load_key_numbers(name):
 
 
 def to_number(text):
-    """Turn '687' into 687 and '0.55' into 0.55; leave other text alone."""
+    """Turn '687' into 687, '0.55' into 0.55, 'True' into True; leave other text alone."""
+    if text in ("True", "False"):
+        return text == "True"
     try:
         number = float(text)
     except ValueError:
