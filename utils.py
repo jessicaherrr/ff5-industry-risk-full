@@ -37,10 +37,6 @@ FACTORS = ["Mkt-RF", "SMB", "HML", "RMW", "CMA"]
 FACTORS_3 = ["Mkt-RF", "SMB", "HML"]
 NON_INDUSTRY_COLUMNS = FACTORS + ["RF", "USREC"]
 
-# Number of components / factors kept in H1. Chosen from the scree plot of the
-# correlation-matrix PCA (see 04_pca_fa.py); H3 clusters on the same k.
-N_COMPONENTS = 4
-
 # ---- Colors (one palette for every figure) ---------------------------------
 BLUE = "#257de0"
 ORANGE = "#f47230"
@@ -92,6 +88,27 @@ def pca_eigen(matrix):
     values, vectors = values[order], vectors[:, order]
     signs = np.where(vectors.mean(axis=0) < 0, -1.0, 1.0)
     return values, vectors * signs
+
+
+def patch_factor_analyzer():
+    """Let factor_analyzer 0.5.1 run with scikit-learn 1.8 or newer.
+
+    factor_analyzer still calls check_array(force_all_finite=...), an argument
+    scikit-learn renamed to ensure_all_finite and then removed in 1.8. We pass the
+    same value under the new name. Nothing else about the fit changes.
+    """
+    import inspect
+
+    import factor_analyzer.factor_analyzer as fa_module
+    from sklearn.utils import check_array
+
+    if "force_all_finite" in inspect.signature(check_array).parameters:
+        return  # older scikit-learn, no patch needed
+
+    def check_array_compat(X, force_all_finite=True, **kwargs):
+        return check_array(X, ensure_all_finite=force_all_finite, **kwargs)
+
+    fa_module.check_array = check_array_compat
 
 
 def cluster_order(corr):
@@ -187,8 +204,17 @@ def save_key_numbers(numbers, name, title, notes=()):
 
 def load_key_numbers(name):
     """Read a key-number table written by save_key_numbers into a dict."""
-    table = pd.read_csv(RESULTS_DIR / f"{name}.csv")
-    return dict(zip(table["key"], table["value"]))
+    table = pd.read_csv(RESULTS_DIR / f"{name}.csv", dtype=str)
+    return {key: to_number(value) for key, value in zip(table["key"], table["value"])}
+
+
+def to_number(text):
+    """Turn '687' into 687 and '0.55' into 0.55; leave other text alone."""
+    try:
+        number = float(text)
+    except ValueError:
+        return text
+    return int(number) if number.is_integer() and "." not in text else number
 
 
 def format_value(value):
