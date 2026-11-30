@@ -1,0 +1,2 @@
+# Notebooks are walkthroughs (mostly figure output), so count them as documentation
+*.ipynb linguist-documentation
